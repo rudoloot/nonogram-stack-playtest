@@ -44,7 +44,7 @@
     const sharedLayout=readJSON('pack-data/layout-profile-20.json');
     const [spec,layoutProfile,sizeProfile]=await Promise.all([addition?StackWeekly.spec(addition):readJSON(puzzle.data),sharedLayout,
       n===20?sharedLayout:readJSON('pack-data/layout-profile-'+n+'.json'),
-      document.fonts?.load('500 12px "Roboto Condensed"','0123456789').catch(()=>{})]),channels=1;
+      document.fonts?.load('500 12px "Barlow Condensed"','0123456789').catch(()=>{})]),channels=1;
     if(spec.width!==n||spec.height!==n||
       spec.storageKey!==puzzle.storageKey||spec.maxStack!==3||spec.channels!==channels||
       !Array.isArray(spec.cells)||spec.cells.length!==puzzle.size*puzzle.size||
@@ -66,7 +66,7 @@
     const answer=spec.answer||spec.source?.subject;
     if(answer){$('win-description').textContent=answer;$('win-description').classList.add('win-answer');}
     else $('win-description').textContent=`${n*n*channels}개의 높이를 모두 찾았어요.`;
-    for(const file of ['i18n.js','input-sounds.js','shared-ui.js','clue-feedback.js','hint-wallet.js','progress-preview.js','app.js?v=pc-portrait-1','board-layout.js?v=clue-gap-15','fruit-game-ui.js?v=grid-size-1','hint-panel.js']){
+    for(const file of ['i18n.js','input-sounds.js','shared-ui.js','clue-feedback.js','hint-wallet.js','progress-preview.js','app.js?v=pc-portrait-1','board-layout.js?v=barlow-clues-1','fruit-game-ui.js?v=grid-size-1','hint-panel.js']){
       await loadScript(file);
       if(file==='hint-wallet.js')await window.StackRuntime?.recoverRewards();
     }

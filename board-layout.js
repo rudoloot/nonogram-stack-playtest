@@ -1,6 +1,10 @@
 /* Shared measured geometry for the input board and composite preview. */
 (() => {
-  const context=document.createElement('canvas').getContext('2d');
+  const measure=document.createElement('span');
+  measure.setAttribute('aria-hidden','true');
+  Object.assign(measure.style,{position:'absolute',left:'0',top:'0',visibility:'hidden',width:'max-content',
+    whiteSpace:'nowrap',fontFamily:'"Barlow Condensed", system-ui, sans-serif',fontWeight:'500',fontVariantNumeric:'tabular-nums'});
+  document.body.append(measure);
   const profile=globalThis.StackLayoutProfile;
   const referenceSize=profile?.size||N;
   const asClues=({rows,columns})=>[...rows.map(groups=>({axis:'row',groups})),...columns.map(groups=>({axis:'col',groups}))];
@@ -14,9 +18,9 @@
   function measureToken(number,font){
     const key=`${font}:${number}`;
     if(!tokenMetrics.has(key)){
-      context.font=`500 ${font}px "Roboto Condensed", system-ui`;
-      const text=context.measureText(String(number));
-      tokenMetrics.set(key,text.width);
+      measure.style.fontSize=font+'px';
+      measure.textContent=String(number);
+      tokenMetrics.set(key,measure.getBoundingClientRect().width);
     }
     return tokenMetrics.get(key);
   }
