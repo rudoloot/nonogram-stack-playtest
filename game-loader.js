@@ -41,7 +41,7 @@
     })||null;
     const addition=weekly.find(p=>'monochrome-'+p.id===id);
     if(!addition&&!/^pack-data\/(?:mono-)?game-\d+\.json$/.test(puzzle.data))throw Error('Invalid puzzle data path');
-    const [spec,sizeProfile]=await Promise.all([addition?StackWeekly.spec(addition):readJSON(puzzle.data),readJSON('pack-data/layout-profile-'+n+'.json?v=demo-clue-fit-1'),
+    const [spec,sizeProfile]=await Promise.all([addition?StackWeekly.spec(addition):readJSON(puzzle.data),readJSON('pack-data/layout-profile-'+n+'.json?v=full-catalog-1'),
       document.fonts?.load('500 12px "Barlow Condensed"','0123456789').catch(()=>{})]),channels=1;
     if(spec.width!==n||spec.height!==n||
       spec.storageKey!==puzzle.storageKey||spec.maxStack!==3||spec.channels!==channels||
