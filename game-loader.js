@@ -64,7 +64,7 @@
     const answer=spec.answer||spec.source?.subject;
     if(answer){$('win-description').textContent=answer;$('win-description').classList.add('win-answer');}
     else $('win-description').textContent=`${n*n*channels}개의 높이를 모두 찾았어요.`;
-    for(const file of ['i18n.js','input-sounds.js','shared-ui.js','clue-feedback.js','hint-wallet.js','progress-preview.js','app.js?v=grid-highlight-2','board-layout.js?v=column-gap-2','fruit-game-ui.js?v=viewport-font-1','hint-panel.js']){
+    for(const file of ['i18n.js?v=game-controls-1','input-sounds.js','shared-ui.js?v=game-controls-1','clue-feedback.js','hint-wallet.js','progress-preview.js','app.js?v=game-controls-1','board-layout.js?v=column-gap-2','fruit-game-ui.js?v=viewport-font-1','hint-panel.js']){
       await loadScript(file);
       if(file==='hint-wallet.js')await window.StackRuntime?.recoverRewards();
     }

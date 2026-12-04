@@ -205,9 +205,10 @@ function render(){
   $('erase').setAttribute('aria-pressed',channel!==null&&paintValue===null);
   $('undo').disabled=history.length===0;
   $('redo').disabled=redoHistory.length===0;
-  const pad=inputMode==='dpad',modeButton=$('input-mode'),label=pad?'십자키 입력':'터치 입력';
+  const pad=inputMode==='dpad',modeButton=$('input-mode'),label=pad?'십자키':'터치';
   modeButton.setAttribute('aria-pressed',String(pad));
-  modeButton.querySelector('span').textContent=window.StackI18n?.translate(label)||label;
+  modeButton.setAttribute('aria-label',label);
+  modeButton.querySelector('span').textContent=label;
   if(typeof window.renderTerrain==='function')window.renderTerrain();
   if(window.syncLargeUI)window.syncLargeUI();
 }

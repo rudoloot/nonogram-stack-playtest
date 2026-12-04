@@ -3,15 +3,15 @@
 <head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5ef">
+  <meta name="theme-color" content="#fff">
   <title>NonogramStack</title>
-  <link rel="preload" as="script" href="i18n.js">
+  <link rel="preload" as="script" href="i18n.js?v=game-controls-1">
   <link rel="preload" as="script" href="input-sounds.js">
-  <link rel="preload" as="script" href="shared-ui.js">
+  <link rel="preload" as="script" href="shared-ui.js?v=game-controls-1">
   <link rel="preload" as="script" href="clue-feedback.js">
   <link rel="preload" as="script" href="hint-wallet.js">
   <link rel="preload" as="script" href="progress-preview.js">
-  <link rel="preload" as="script" href="app.js?v=grid-highlight-2">
+  <link rel="preload" as="script" href="app.js?v=game-controls-1">
   <link rel="preload" as="script" href="board-layout.js?v=column-gap-2">
   <link rel="preload" as="script" href="fruit-game-ui.js?v=viewport-font-1">
   <link rel="preload" as="script" href="hint-panel.js">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="terrain.css">
   <link rel="stylesheet" href="layout.css">
   <link rel="stylesheet" href="bull-game.css">
-  <link rel="stylesheet" href="fruit-game.css?v=grid-highlight-1">
+  <link rel="stylesheet" href="fruit-game.css?v=game-controls-1">
   <link rel="stylesheet" href="board-surface.css">
   <link rel="stylesheet" href="shared-ui.css">
   <link rel="stylesheet" href="manual/game-manual.css">
@@ -45,7 +45,7 @@
     <div class="gamepad">
     <div id="dpad-area" class="dpad-area"><div id="dpad" class="dpad" role="group" tabindex="0" aria-label="칸 이동 십자키. 방향키로도 이동할 수 있어요"></div></div>
     <div class="height-picker" id="height-picker" aria-label="입력할 스택 선택">
-      <button id="input-mode" aria-label="십자키 입력" aria-pressed="false"><strong aria-hidden="true">✥</strong><span>터치 입력</span></button>
+      <button id="input-mode" aria-label="터치" aria-pressed="false"><strong aria-hidden="true">✥</strong><span>터치</span></button>
       <button id="erase" aria-label="지우개 선택"><strong><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 19-6-6a2 2 0 0 1 0-3l7-7a2 2 0 0 1 3 0l8 8a2 2 0 0 1 0 3l-5 5H9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7 6 11 11M8 19h13" stroke="currentColor" stroke-width="1.6"/></svg></strong><span>지우개</span></button>
       <button data-value="0"><strong>×</strong></button>
       <button data-value="1"><strong>1</strong></button>
@@ -70,6 +70,6 @@
 <script src="puzzle-core-stack-sums.js" defer></script>
 <script src="puzzle-core-monochrome.js" defer></script>
 <script src="puzzle-palette.js" defer></script>
-<script src="game-loader.js?v=grid-highlight-2" defer></script>
+<script src="game-loader.js?v=game-controls-1" defer></script>
 </body>
 </html>

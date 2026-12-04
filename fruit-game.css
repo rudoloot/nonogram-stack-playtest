@@ -26,8 +26,8 @@ body[data-loading]>.app{visibility:hidden}
 .completion-actions [aria-disabled="true"]{opacity:.4;cursor:default}
 #win-description.win-answer{font-size:18px;font-weight:700;color:#293e30}
 html{overflow-anchor:none}
-html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f5f5ef;color:#293e30}
-.app{width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:#f5f5ef}
+:root,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#293e30}
+.app{width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:#fff}
 .header{padding:0 8px;margin-bottom:20px;gap:8px}
 .brand{gap:11px;min-width:0}
 .brand h1{font-size:20px;letter-spacing:-.7px;font-weight:700;white-space:nowrap}
@@ -38,7 +38,7 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
 .back-to-list{font-size:12px;white-space:nowrap;color:#42684d;text-decoration:none;padding:8px 0}
 .back-to-list:focus-visible{outline:3px solid #548c67;outline-offset:3px}
 .header .icon-button{width:30px;height:30px}
-.overview-stage,#board-viewport{aspect-ratio:auto;border:0;border-radius:0;width:100%;background:#f5f5ef}
+.overview-stage,#board-viewport{aspect-ratio:auto;border:0;border-radius:0;width:100%;background:#fff}
 .individual-sums .clue{font-size:var(--number-size);line-height:1}
 .individual-sums .clue.left{padding:0 6px}
 .individual-sums .clue.top{padding:6px 0}
@@ -51,7 +51,7 @@ html,body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#
 @media(max-width:360px){.header{gap:6px}.header-actions{gap:6px}.back-to-list{font-size:11px}}
 
 /* Keep the input area separate from both boards. */
-.input-dock{z-index:20;background:#f5f5ef}
+.input-dock{z-index:20;background:#fff}
 .input-dock .input-panel{margin:0;padding:0;border:0}
 
 .overview-stage{margin-top:16px}
