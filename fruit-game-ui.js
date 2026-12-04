@@ -1,7 +1,6 @@
 (() => {
   const viewport=$('board-viewport'),board=$('board');
   const frames=[$('game-panel'),$('terrain-panel')].filter(Boolean);
-  const compactClues=window.matchMedia('(max-width: 600px) and (orientation: portrait)');
   function fitBoard(){
     const dpadArea=$('dpad-area');
     const padding=getComputedStyle(dpadArea);
@@ -11,7 +10,7 @@
     const visibleFrames=frames.filter(frame=>!frame.hidden);
     const width=Math.min(...visibleFrames.map(el=>el.clientWidth))-2,height=Math.min(...visibleFrames.map(el=>el.clientHeight))-2;
     if(width<=0||height<=0)return;
-    const layout=window.getStackBoardLayout(width,height,{compact:compactClues.matches});
+    const layout=window.getStackBoardLayout(width,height);
     window.stackBoardLayout=layout;
     for(const [name,value] of Object.entries({'clue-gap':layout.gap,'clue-column-gap':layout.columnGap,'number-size':layout.font,'cell-size':layout.cell,gutter:layout.left,top:layout.top,end:layout.end,bottom:layout.end})){
       board.style.setProperty('--'+name,value+'px');
@@ -42,7 +41,6 @@
   const observer=new ResizeObserver(()=>{if(!fitFrame)fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitBoard();});});
   frames.forEach(frame=>observer.observe(frame));
   observer.observe($('dpad-area'));
-  compactClues.addEventListener('change',fitBoard);
   window.syncLargeUI();
   $('dpad').addEventListener('pointerdown',e=>{if(e.button===0&&!document.querySelector('dialog[open]'))setInputMode('dpad');},{capture:true});
   $('terrain-panel')?.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)setInputMode('touch');});
