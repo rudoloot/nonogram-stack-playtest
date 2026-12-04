@@ -52,7 +52,7 @@
     return value;
   }
   window.getStackBoardLayout=(maxWidth,maxHeight=Infinity)=>{
-    const targetFont=Math.min(maxWidth,maxHeight)/39;
+    const targetFont=Math.min(maxWidth,maxHeight)/35;
     // At a minimum, the gutters and every cell need to fit a full line of text.
     const widthLimit=(maxWidth-2*paddingX-4)/(N+1);
     const heightLimit=(maxHeight-2*paddingY-4)/(N+2);
