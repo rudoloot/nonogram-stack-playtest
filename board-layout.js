@@ -9,7 +9,7 @@
   const {rows,columns}=globalThis.StackSizeLayoutProfile;
   const columnSlots=Math.max(1,...columns.map(groups=>groups.length));
   const puzzleColumnSlots=Math.max(1,...C.clues.flat().filter(clue=>clue.axis==='col').map(clue=>clue.groups.length));
-  const rowClueGap=2.5,columnClueGap=1,paddingX=2,paddingY=2;
+  const rowClueGap=2.5,columnClueGap=2,paddingX=2,paddingY=2;
   const measurements=new Map(),tokenMetrics=new Map();
   function measureToken(number,font){
     const key=`${font}:${number}`;
