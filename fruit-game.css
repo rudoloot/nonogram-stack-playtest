@@ -1,3 +1,6 @@
+@font-face{font-family:"Roboto Condensed";src:url("fonts/RobotoCondensed-Variable.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+.stack-sum-game .stack-board :is(.clue,.run-tokens,.clue-slot,.cell,.corner),
+.stack-sum-game :is(.overview-marker .clue-text,.overview-stack-total){font-family:"Roboto Condensed",system-ui,sans-serif;font-weight:500}
 .overview-marker .clue-text{fill:#536057;font-size:6.5px}.overview-marker.done .clue-text{fill:#4a8654}.overview-marker.conflict rect{fill:#fde0da}.overview-marker.conflict .clue-text{fill:#be453d}
 #terrain-line-sums,.large-line-clue{height:auto;min-height:30px;white-space:normal;line-height:15px;overflow-wrap:anywhere;padding:3px 1px}
 .overview-stack-total{font-size:5px;font-weight:700;font-variant-numeric:tabular-nums;user-select:none}
@@ -76,7 +79,7 @@ html,body{height:100%;min-height:0;overflow:hidden;scroll-padding:0}
 .stack-sum-game #board-viewport,.stack-sum-game .overview-stage{flex:none;min-width:0;min-height:0;margin:0;overflow:hidden;touch-action:none}
 .stack-sum-game #board{flex:none}
 /* Scale the two key columns together; the direction pad receives the freed width. */
-.stack-sum-game .app{--key-scale:.9;--base-key:min(18vw,8.4dvh,76px);--key-side:calc(var(--base-key) * var(--key-scale))}
+.stack-sum-game .app{--key-scale:.9;--base-key:min(18vw,8.4dvh,76px);--key-side:calc(var(--base-key) * var(--key-scale));--key-columns:2}
 .stack-sum-game .input-dock{position:static;inset:auto;display:grid;place-items:center;flex:1 0 auto;height:auto;min-height:0;margin:0;padding:6px;box-shadow:none}
 .stack-sum-game .input-panel{width:100%;height:auto;min-height:0}
 .stack-sum-game .gamepad{--control-padding:clamp(4px,1.2dvh,12px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;height:auto;max-width:none;margin:0}
@@ -89,7 +92,7 @@ html,body{height:100%;min-height:0;overflow:hidden;scroll-padding:0}
 .dpad-area{display:grid;place-items:center;min-width:0;min-height:0;padding:clamp(8px,2vw,16px)}
 .stack-sum-game .dpad{width:var(--dpad-size,100px);height:var(--dpad-size,100px)}
 .touch-input-mode .dpad{opacity:.4}
-.stack-sum-game .input-dock .height-picker{display:grid;grid-template-columns:repeat(2,var(--key-side));grid-template-rows:repeat(4,var(--key-side));gap:4px;width:auto;height:auto;min-width:0;min-height:0;padding:var(--control-padding)}
+.stack-sum-game .input-dock .height-picker{display:grid;grid-template-columns:repeat(var(--key-columns),var(--key-side));grid-template-rows:repeat(4,var(--key-side));gap:4px;width:auto;height:auto;min-width:0;min-height:0;padding:var(--control-padding)}
 .stack-sum-game .input-dock .height-picker button{width:100%;height:100%;min-width:0;min-height:0;padding:0;gap:0;border-radius:clamp(6px,1dvh,12px)}
 .stack-sum-game .height-picker strong{font-size:clamp(16px,3dvh,30px);line-height:1}
 .stack-sum-game .height-picker span{font-size:clamp(7px,.9dvh,10px);line-height:1}
@@ -126,3 +129,15 @@ html,body{height:100%;min-height:0;overflow:hidden;scroll-padding:0}
 
 .stack-sum-game .dpad-area{position:relative;align-self:stretch}
 .stack-sum-game .dpad-area .dpad{position:absolute;inset:0;margin:auto}
+@media (max-width:600px) and (orientation:portrait){
+  .stack-sum-game .play-area{
+    margin-left:calc(max(2px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-left)));
+    margin-right:calc(max(2px,env(safe-area-inset-right)) - max(12px,env(safe-area-inset-right)));
+    flex-basis:calc(100vw + 5rem);
+  }
+}
+@media (max-width:600px) and (orientation:portrait) and (min-aspect-ratio:11/20){
+  .stack-sum-game .app{--key-columns:4}
+  .stack-sum-game .gamepad{min-height:calc(2 * var(--key-side) + 4px + 2 * var(--control-padding))}
+  .stack-sum-game .input-dock .height-picker{grid-template-rows:repeat(2,var(--key-side))}
+}

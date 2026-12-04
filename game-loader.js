@@ -17,6 +17,10 @@
     const script=document.createElement('script');script.src=file;script.onload=resolve;
     script.onerror=()=>reject(Error(`Could not load ${file}`));document.body.append(script);
   });}
+  function checkLayoutProfile(profile,size){
+    if(profile?.size!==size||!['rows','columns'].every(axis=>Array.isArray(profile[axis])&&profile[axis].length&&profile[axis].every(groups=>Array.isArray(groups)&&groups.length<=size&&groups.every(value=>Number.isInteger(value)&&value>=0&&value<=size*9))))throw Error('Invalid layout profile');
+    return profile;
+  }
   try{
     await (window.StackRuntime?.ready||Promise.resolve());
     english=isEnglish();showLoading();
@@ -26,6 +30,8 @@
     const id=new URLSearchParams(location.search).get('puzzle');
     const puzzle=catalog.puzzles.find(entry=>entry.id===id);
     if(!puzzle)throw Error('Unknown puzzle');
+    const n=puzzle.size;
+    if(!Number.isInteger(n)||n<1)throw Error('Invalid puzzle data');
     const following=catalog.puzzles.filter(entry=>entry.number>puzzle.number).sort((a,b)=>a.number-b.number);
     globalThis.getNextStackPuzzle=()=>following.find(entry=>{
       try{
@@ -35,16 +41,20 @@
     })||null;
     const addition=weekly.find(p=>'monochrome-'+p.id===id);
     if(!addition&&!/^pack-data\/(?:mono-)?game-\d+\.json$/.test(puzzle.data))throw Error('Invalid puzzle data path');
-    const [spec,layoutProfile]=await Promise.all([addition?StackWeekly.spec(addition):readJSON(puzzle.data),readJSON('pack-data/layout-profile-20.json')]),channels=1;
-    if(!Number.isInteger(puzzle.size)||puzzle.size<1||spec.width!==puzzle.size||spec.height!==puzzle.size||
+    const sharedLayout=readJSON('pack-data/layout-profile-20.json');
+    const [spec,layoutProfile,sizeProfile]=await Promise.all([addition?StackWeekly.spec(addition):readJSON(puzzle.data),sharedLayout,
+      n===20?sharedLayout:readJSON('pack-data/layout-profile-'+n+'.json'),
+      document.fonts?.load('500 12px "Roboto Condensed"','0123456789').catch(()=>{})]),channels=1;
+    if(spec.width!==n||spec.height!==n||
       spec.storageKey!==puzzle.storageKey||spec.maxStack!==3||spec.channels!==channels||
       !Array.isArray(spec.cells)||spec.cells.length!==puzzle.size*puzzle.size||
       !spec.cells.every(cell=>Array.isArray(cell)&&cell.length===channels&&cell.every(value=>Number.isInteger(value)&&value>=0&&value<=3)))throw Error('Invalid puzzle data');
-    if(layoutProfile.size!==20||!['rows','columns'].every(axis=>Array.isArray(layoutProfile[axis])&&layoutProfile[axis].length&&layoutProfile[axis].every(groups=>Array.isArray(groups)&&groups.length<=layoutProfile.size&&groups.every(value=>Number.isInteger(value)&&value>=0&&value<=layoutProfile.size*9))))throw Error('Invalid layout profile');
-    const n=puzzle.size,requestedMode=new URLSearchParams(location.search).get('mode');
+    checkLayoutProfile(layoutProfile,20);
+    checkLayoutProfile(sizeProfile,n);
+    const requestedMode=new URLSearchParams(location.search).get('mode');
     document.body.dataset.presentation=requestedMode==='color'||requestedMode==='monochrome'?requestedMode:StackPalette.readMode();
     StackPalette.writeMode(document.body.dataset.presentation);
-    globalThis.StackPuzzle=puzzle;globalThis.StackLayoutProfile=layoutProfile;globalThis.GIVEN_DATA=[];
+    globalThis.StackPuzzle=puzzle;globalThis.StackLayoutProfile=layoutProfile;globalThis.StackSizeLayoutProfile=sizeProfile;globalThis.GIVEN_DATA=[];
     globalThis.MONO_SPEC=spec;
     globalThis.PicrossCore=MonochromeCore.createCore(spec);
     document.body.classList.add('monochrome-game');
@@ -56,7 +66,7 @@
     const answer=spec.answer||spec.source?.subject;
     if(answer){$('win-description').textContent=answer;$('win-description').classList.add('win-answer');}
     else $('win-description').textContent=`${n*n*channels}개의 높이를 모두 찾았어요.`;
-    for(const file of ['i18n.js','input-sounds.js','shared-ui.js','clue-feedback.js','hint-wallet.js','progress-preview.js','app.js?v=pc-portrait-1','board-layout.js','fruit-game-ui.js','hint-panel.js']){
+    for(const file of ['i18n.js','input-sounds.js','shared-ui.js','clue-feedback.js','hint-wallet.js','progress-preview.js','app.js?v=pc-portrait-1','board-layout.js?v=grid-size-1','fruit-game-ui.js?v=grid-size-1','hint-panel.js']){
       await loadScript(file);
       if(file==='hint-wallet.js')await window.StackRuntime?.recoverRewards();
     }
