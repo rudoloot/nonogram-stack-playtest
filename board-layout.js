@@ -13,7 +13,7 @@
   const clues=profile?[...asClues(profile),...sizeClues]:sizeClues;
   const slots={row:Math.max(1,...clues.filter(c=>c.axis==='row').map(c=>c.groups.length)),col:Math.max(1,...clues.filter(c=>c.axis==='col').map(c=>c.groups.length))};
   const sizeColumnSlots=Math.max(1,...sizeClues.filter(c=>c.axis==='col').map(c=>c.groups.length));
-  const clueGap=1.5;
+  const rowClueGap=2,columnClueGap=.5;
   const measurements=new Map(),viewMeasurements=new Map(),tokenMetrics=new Map();
   function measureToken(number,font){
     const key=`${font}:${number}`;
@@ -25,7 +25,7 @@
     return tokenMetrics.get(key);
   }
   function packedRowWidth(groups,font){
-    return groups.reduce((sum,n)=>sum+measureToken(n,font),0)+Math.max(0,groups.length-1)*clueGap;
+    return groups.reduce((sum,n)=>sum+measureToken(n,font),0)+Math.max(0,groups.length-1)*rowClueGap;
   }
   window.getStackCluePositions=(groups,axis,layout)=>{
     if(axis==='col'){
@@ -37,7 +37,7 @@
     for(let i=groups.length-1;i>=0;i--){
       const width=measureToken(groups[i],layout.font);
       positions[i]=edge-width/2;
-      edge-=width+clueGap;
+      edge-=width+rowClueGap;
     }
     return positions;
   };
@@ -47,7 +47,7 @@
     const {lineHeight,referenceLeft,referenceTop}=reference;
     const view=compact?sizeClues:clues;
     const rowExtent=Math.max(0,...view.filter(c=>c.axis==='row').map(c=>packedRowWidth(c.groups,font)));
-    const colExtent=(compact?sizeColumnSlots:slots.col)*lineHeight-clueGap;
+    const colExtent=(compact?sizeColumnSlots:slots.col)*lineHeight-columnClueGap;
     const paddingX=Math.min(2,Math.max(0,(referenceLeft-rowExtent)/2)),paddingY=Math.min(2,Math.max(0,(referenceTop-colExtent)/2));
     const labelWidth=measureToken(`${referenceSize},${referenceSize}`,font);
     const left=Math.ceil(Math.max(rowExtent+2*paddingX,labelWidth+12));
@@ -63,7 +63,7 @@
       if(!measurements.has(font)){
         const slotWidth=Math.ceil(Math.max(font,...clues.filter(c=>c.axis==='row').flatMap(c=>c.groups.map(n=>measureToken(n,font)+2))));
         const columnWidth=Math.max(font,...clues.filter(c=>c.axis==='col').flatMap(c=>c.groups.map(n=>measureToken(n,font)+2)));
-        const lineHeight=font+clueGap,referenceLeft=slots.row*slotWidth,referenceTop=slots.col*Math.ceil(lineHeight),end=font+4;
+        const lineHeight=font+columnClueGap,referenceLeft=slots.row*slotWidth,referenceTop=slots.col*Math.ceil(lineHeight),end=font+4;
         measurements.set(font,{columnWidth,lineHeight,referenceLeft,referenceTop,end});
       }
       const reference=measurements.get(font);
@@ -77,7 +77,7 @@
       // Preserve the shared digit size and reserve space for every clue of this grid size.
       const packed=compact?measureGutters(font,reference,true):shared,{left,top}=packed;
       const cell=Math.max(.1,Math.min((maxWidth-left-end)/N,(maxHeight-top-end)/N));
-      return {width:left+N*cell+end,height:top+N*cell+end,...packed,end,cell,font,gap:clueGap,padding:0,lineHeight,columnGap:clueGap};
+      return {width:left+N*cell+end,height:top+N*cell+end,...packed,end,cell,font,gap:rowClueGap,padding:0,lineHeight,columnGap:columnClueGap};
     }
   };
 })();
