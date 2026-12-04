@@ -3,7 +3,7 @@
   const measure=document.createElement('span');
   measure.setAttribute('aria-hidden','true');
   Object.assign(measure.style,{position:'absolute',left:'0',top:'0',visibility:'hidden',width:'max-content',
-    whiteSpace:'nowrap',fontFamily:'"Barlow Condensed", system-ui, sans-serif',fontWeight:'500',fontVariantNumeric:'tabular-nums'});
+    whiteSpace:'nowrap',fontFamily:'"Barlow Condensed", system-ui, sans-serif',fontWeight:'600',fontVariantNumeric:'tabular-nums'});
   document.body.append(measure);
   const metrics=document.createElement('canvas').getContext('2d');
   const {rows,columns}=globalThis.StackSizeLayoutProfile;
@@ -41,7 +41,7 @@
     if(measurements.has(font))return measurements.get(font);
     const rowExtent=Math.max(0,...rows.map(groups=>packedRowWidth(groups,font)));
     const columnWidth=Math.max(font,...columns.flatMap(groups=>groups.map(n=>measureToken(n,font)+2)));
-    metrics.font=`500 ${font}px "Barlow Condensed", system-ui`;
+    metrics.font=`600 ${font}px "Barlow Condensed", system-ui`;
     const digits='0123456789'.split('').map(n=>metrics.measureText(n));
     const inkHeight=Math.max(...digits.map(digit=>digit.actualBoundingBoxAscent))+Math.max(...digits.map(digit=>digit.actualBoundingBoxDescent));
     const lineHeight=Math.min(font,inkHeight||font)+columnClueGap;
