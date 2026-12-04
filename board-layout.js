@@ -44,7 +44,7 @@
     metrics.font=`600 ${font}px "Saira Extra Condensed", system-ui`;
     const digits='0123456789'.split('').map(n=>metrics.measureText(n));
     const inkHeight=Math.max(...digits.map(digit=>digit.actualBoundingBoxAscent))+Math.max(...digits.map(digit=>digit.actualBoundingBoxDescent));
-    const lineHeight=Math.min(font,inkHeight||font)+columnClueGap;
+    const lineHeight=(inkHeight||font)+columnClueGap;
     const heightFor=count=>Math.ceil(font+(count-1)*lineHeight+2*paddingY);
     const left=Math.ceil(rowExtent+2*paddingX);
     const value={left,top:heightFor(puzzleColumnSlots),sharedTop:heightFor(columnSlots),columnWidth,lineHeight,end:font+4};
@@ -52,7 +52,12 @@
     return value;
   }
   window.getStackBoardLayout=(maxWidth,maxHeight=Infinity)=>{
-    for(let font=maxWidth<600?9:11;font>=1;font-=.25){
+    const targetFont=Math.min(window.innerWidth,window.innerHeight)/39;
+    // At a minimum, the gutters and every cell need to fit a full line of text.
+    const widthLimit=(maxWidth-2*paddingX-4)/(N+1);
+    const heightLimit=(maxHeight-2*paddingY-4)/(N+2);
+    const startFont=Math.max(1,Math.min(targetFont,widthLimit,heightLimit));
+    for(let font=startFont;;font=Math.max(1,font-.25)){
       const {left,top,sharedTop,columnWidth,lineHeight,end}=measureGutters(font);
       // Fit against the tallest clue set for this size, then draw only this puzzle's rows of clues.
       const cell=Math.max(.1,Math.min((maxWidth-left-end)/N,(maxHeight-sharedTop-end)/N));
