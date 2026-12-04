@@ -170,7 +170,7 @@ function render(){
       const values=tokens.length||C.omitAllZeros?tokens:[0];
       const slots=values.map((n,k)=>`<span data-clue-token="${k}" class="clue-slot ${n==='·'?'gap-token':''} clue-${info.feedback.tokens[k]||'pending'}">${n}</span>`).join('');
       html+=`<div class="clue ${a===0?'left':'top'} ${classes}" data-clue="${a*N+l}" style="${place}" aria-label="${l+1}${a===0?'행':'열'} ${C.rule==='height-runs-max'?'동일 높이 구간':'연속 칸 수'} ${tokens.join(' ')||(C.omitAllZeros?'빈 줄':0)}"><div class="run-tokens">${slots}</div></div>`;
-      html+=`<div class="clue total ${a===0?'right':'bottom'} clue-${info.feedback.maximum||'pending'}" data-clue="${a*N+l}" style="${totalPlace}" aria-label="${l+1}${a===0?'행':'열'} ${C.rule==='height-runs-max'?'최대 높이':'스택 합'} ${info.total}">${info.total}</div>`;
+      html+=`<div class="clue total ${a===0?'right':'bottom'} ${classes} clue-${info.feedback.maximum||'pending'}" data-clue="${a*N+l}" style="${totalPlace}" aria-label="${l+1}${a===0?'행':'열'} ${C.rule==='height-runs-max'?'최대 높이':'스택 합'} ${info.total}">${info.total}</div>`;
     }
   }
   for(let i=0;i<N*N;i++){
@@ -315,7 +315,10 @@ function refreshDrag(){
       else for(const token of el.querySelectorAll('[data-clue-token]')){const state=feedback.tokens[Number(token.dataset.clueToken)];token.classList.toggle('clue-done',state==='done');token.classList.toggle('clue-conflict',state==='conflict');}
     }
   }
-  clueNodes.forEach((nodes,index)=>nodes.forEach(el=>el.classList.toggle('active-line',!el.classList.contains('total')&&activeClue(index<N?'row':'col',index%N))));
+  clueNodes.forEach((nodes,index)=>{
+    const active=activeClue(index<N?'row':'col',index%N);
+    nodes.forEach(el=>el.classList.toggle('active-line',active));
+  });
   if(renderedSelection!==selected){
     cellNodes.forEach((el,i)=>el.classList.toggle('cursor-line',activeClue('row',Math.floor(i/N))||activeClue('col',i%N)));
   }
