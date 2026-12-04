@@ -1,9 +1,8 @@
 @font-face{font-family:"Barlow Condensed";src:url("fonts/BarlowCondensed-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Saira Extra Condensed";src:url("fonts/SairaExtraCondensed-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
-.stack-sum-game .stack-board :is(.clue,.run-tokens,.clue-slot,.cell,.corner),
-.stack-sum-game :is(.overview-marker .clue-text,.overview-stack-total){font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:500}
-.stack-sum-game .stack-board :is(.clue,.run-tokens,.clue-slot),
-.stack-sum-game .overview-marker .clue-text{font-family:"Saira Extra Condensed",system-ui,sans-serif;font-weight:600}
+.stack-sum-game .stack-board .corner{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:500}
+.stack-sum-game .stack-board :is(.clue,.run-tokens,.clue-slot,.cell),
+.stack-sum-game :is(.overview-marker .clue-text,.overview-stack-total){font-family:"Saira Extra Condensed",system-ui,sans-serif;font-weight:600}
 .stack-sum-game .stack-board .clue{color:#181d18}
 .overview-marker .clue-text{fill:#181d18;font-size:6.5px}.overview-marker.done .clue-text{fill:#4a8654}.overview-marker.conflict rect{fill:#fde0da}.overview-marker.conflict .clue-text{fill:#be453d}
 #terrain-line-sums,.large-line-clue{height:auto;min-height:30px;white-space:normal;line-height:15px;overflow-wrap:anywhere;padding:3px 1px}
@@ -11,7 +10,7 @@
 .stack-sum-game .clue.clue-done,.stack-sum-game .clue .clue-done{color:#398349}
 .stack-sum-game .clue.clue-conflict,.stack-sum-game .clue .clue-conflict{color:#be453d}
 .overview-marker .clue-done{fill:#398349}.overview-marker .clue-conflict{fill:#be453d}
-.stack-sum-game .cell,.stack-sum-game .cell.zero{font-size:min(var(--number-size,10px),calc(var(--cell-size) * .78))}
+.stack-sum-game .cell,.stack-sum-game .cell.zero{font-size:var(--number-size,10px)}
 .cell-cross{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .stack-sum-game .clue.total{font-size:min(var(--number-size,10px),calc(var(--cell-size) * .75))}
 
