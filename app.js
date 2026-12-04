@@ -85,6 +85,7 @@ function cellAppearance(i,channel){
   const row=Math.floor(i/N),col=i%N,cell=boardState[i],value=channel===null?null:cell[channel],anchor=channel===null?fixed[i].some(Boolean):fixed[i][channel];
   const classes=['cell',col===0?'first-col':'',row===0?'first-row':'',col%5===4?'major-col':'',row%5===4?'major-row':'',inputMode==='dpad'&&selected===i?'selected':'',anchor?'fixed':'',pendingHint?.index===i?'hint-cell':'',errors.has(`${i}:${channel}`)?'error':''];
   let bg='',fg='',content='';
+  if(activeClue('row',row)||activeClue('col',col))classes.push('cursor-line');
   if(inTerrainLine(i))classes.push('line-focused');
   if((C.diagonals?.[window.overviewDiagonal]?.cells||C.diagonal?.cells)?.includes(i))classes.push('diagonal-cell');
   if(channel===null){
@@ -174,7 +175,7 @@ function render(){
   }
   for(let i=0;i<N*N;i++){
     const a=cellAppearance(i,channel);
-    html+=`<button class="${a.classes}" data-index="${i}" style="grid-row:${a.row+2};grid-column:${a.col+2};${a.bg?'background:'+a.bg+';':''}${a.fg?'color:'+a.fg+';':''}" tabindex="${i===(selected??0)?0:-1}" aria-label="${a.label}" aria-pressed="${inputMode==='dpad'&&selected===i}">${a.content}</button>`;
+    html+=`<button class="${a.classes}" data-index="${i}" style="grid-row:${a.row+2};grid-column:${a.col+2};${a.bg?'background-color:'+a.bg+';':''}${a.fg?'color:'+a.fg+';':''}" tabindex="${i===(selected??0)?0:-1}" aria-label="${a.label}" aria-pressed="${inputMode==='dpad'&&selected===i}">${a.content}</button>`;
   }
   if(terrainSelection){
     const {axis,line}=terrainSelection;
@@ -301,7 +302,7 @@ function refreshDrag(){
   }
   for(const i of dirtyCells){
     const el=cellNodes[i],a=cellAppearance(i,channel);
-    el.className=a.classes;el.style.background=a.bg;el.style.color=a.fg;
+    el.className=a.classes;el.style.backgroundColor=a.bg;el.style.color=a.fg;
     if(el.innerHTML!==a.content)el.innerHTML=a.content;
     el.tabIndex=i===(selected??0)?0:-1;
     el.setAttribute('aria-label',a.label);el.setAttribute('aria-pressed',inputMode==='dpad'&&i===selected);
@@ -315,6 +316,9 @@ function refreshDrag(){
     }
   }
   clueNodes.forEach((nodes,index)=>nodes.forEach(el=>el.classList.toggle('active-line',!el.classList.contains('total')&&activeClue(index<N?'row':'col',index%N))));
+  if(renderedSelection!==selected){
+    cellNodes.forEach((el,i)=>el.classList.toggle('cursor-line',activeClue('row',Math.floor(i/N))||activeClue('col',i%N)));
+  }
   updateProgressPreview(dirtyCells);
   if(typeof window.updateTerrainCells==='function')window.updateTerrainCells(dirtyCells);
   dirtyCells.clear();renderedSelection=selected;
