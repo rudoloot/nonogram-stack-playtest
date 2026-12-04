@@ -9,7 +9,7 @@
   const clues=profile?[...asClues(profile),...sizeClues]:sizeClues;
   const slots={row:Math.max(1,...clues.filter(c=>c.axis==='row').map(c=>c.groups.length)),col:Math.max(1,...clues.filter(c=>c.axis==='col').map(c=>c.groups.length))};
   const sizeColumnSlots=Math.max(1,...sizeClues.filter(c=>c.axis==='col').map(c=>c.groups.length));
-  const clueGap=1;
+  const clueGap=1.5;
   const measurements=new Map(),viewMeasurements=new Map(),tokenMetrics=new Map();
   function measureToken(number,font){
     const key=`${font}:${number}`;
