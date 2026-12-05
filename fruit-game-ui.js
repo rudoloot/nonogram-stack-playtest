@@ -53,8 +53,8 @@
     move:direction=>{
       setInputMode('dpad');
       finishStroke();terrainSelection=null;
-      const i=selected??0,row=Math.floor(i/N),col=i%N;
-      selected=direction==='up'?Math.max(0,row-1)*N+col:direction==='down'?Math.min(N-1,row+1)*N+col:direction==='left'?row*N+Math.max(0,col-1):row*N+Math.min(N-1,col+1);
+      const i=selected??0;
+      selected=wrappedCell(i,direction);
       if(selected===i)return false;
       cancelHint();render();window.revealBoardCell(selected);
       return true;

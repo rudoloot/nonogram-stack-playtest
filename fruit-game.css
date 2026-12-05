@@ -64,11 +64,11 @@ html{overflow-anchor:none}
 .clue.total{margin:0;border:0}
 .clue.left,.clue.right{box-shadow:inset 0 -1px 0 #e2e6de}
 .clue.top,.clue.bottom{box-shadow:inset -1px 0 0 #e2e6de}
-.individual-sums .clue.active-line{background:#fff1c2;border-radius:0}
-.stack-sum-game .stack-board .cell.cursor-line{background-image:linear-gradient(#efc33b29,#efc33b29)}
-.stack-sum-game .stack-board .cell.unknown.cursor-line{background-image:linear-gradient(#efc33b46,#efc33b46)}
+.individual-sums .clue.active-line{background:#fff6d9;border-radius:0}
+.stack-sum-game .stack-board .cell.cursor-line{background-image:linear-gradient(#efc33b1c,#efc33b1c)}
+.stack-sum-game .stack-board .cell.unknown.cursor-line{background-image:linear-gradient(#efc33b30,#efc33b30)}
 .overview-marker rect{fill:transparent}
-.overview-marker.active-line>rect{fill:#fff1c2}
+.overview-marker.active-line>rect{fill:#fff6d9}
 .overview-clue-separator{fill:none;stroke:#e2e6de;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 .individual-sums .cell.selected{z-index:4;outline:2px solid #263e30;outline-offset:-2px;box-shadow:inset 0 0 0 3px #ffffff99}
 

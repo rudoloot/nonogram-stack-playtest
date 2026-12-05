@@ -433,14 +433,22 @@ document.querySelectorAll('dialog').forEach(d=>{
   });
 });
 $('confirm-reset').onclick=()=>{finishStroke();boardState=fresh();history=[];redoHistory=[];errors.clear();selected=null;tab=0;paintValue=0;completed=false;cancelHint();save();render();$('reset-dialog').close();say('빈 보드에서 시작해요. 같은 값의 구간 합과 최대 높이를 살펴보세요.');};
+function wrappedCell(index,direction){
+  let row=Math.floor(index/N),col=index%N;
+  if(direction==='up')row=(row+N-1)%N;
+  if(direction==='down')row=(row+1)%N;
+  if(direction==='left')col=(col+N-1)%N;
+  if(direction==='right')col=(col+1)%N;
+  return row*N+col;
+}
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.target.closest('.tabs,#terrain-panel')||e.target.matches('input,select'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redo();else undo();return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
     setInputMode('dpad');
-    e.preventDefault();terrainSelection=null;const current=selected??0,row=Math.floor(current/N),col=current%N;
-    selected=e.key==='ArrowUp'?Math.max(0,row-1)*N+col:e.key==='ArrowDown'?Math.min(N-1,row+1)*N+col:e.key==='ArrowLeft'?row*N+Math.max(0,col-1):row*N+Math.min(N-1,col+1);
+    e.preventDefault();terrainSelection=null;
+    selected=wrappedCell(selected??0,e.key.slice(5).toLowerCase());
     cancelHint();render();$('board').querySelector(`[data-index="${selected}"]`).focus({preventScroll:true});if(window.revealBoardCell)window.revealBoardCell(selected);
   }else if(/^[0-9]$/.test(e.key)&&Number(e.key)<=MAX_STACK){e.preventDefault();choosePaint(Number(e.key));if(inputMode==='dpad')edit(paintValue);}
   else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();choosePaint(null);if(inputMode==='dpad')edit(null);}
