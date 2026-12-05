@@ -220,6 +220,26 @@ function edit(value){
   recordEdit({channel:tab,changes:[{index:selected,before,after:value}]});
   boardState[selected][tab]=value;window.StackInputSound?.play(value);errors.clear();cancelHint();save();render();checkWin(history.at(-1));
 }
+const winDialog=$('win-dialog');
+let completionInputAfter=0,completionPress=null;
+winDialog.addEventListener('pointerdown',event=>{
+  const link=event.target.closest('.completion-actions a');
+  completionPress=link&&event.isPrimary&&event.button===0&&performance.now()>=completionInputAfter
+    ?{link,id:event.pointerId}:null;
+});
+winDialog.addEventListener('pointercancel',()=>{completionPress=null;});
+winDialog.addEventListener('click',event=>{
+  const link=event.target.closest('.completion-actions a');
+  const press=completionPress;
+  completionPress=null;
+  if(!link)return;
+  // Keyboard and assistive activation have no pointer gesture.
+  const pointerClick=event.detail>0||Boolean(event.pointerType)||event.sourceCapabilities?.firesTouchEvents;
+  if(pointerClick&&(!press||press.link!==link||(event.pointerType&&event.pointerId!==press.id))){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
 function checkWin(action=null){
   // Only unanswered zero cells may remain; every entered height must be correct.
   if(MONO&&boardState.every((cell,i)=>cell[0]===C.solution[i][0]||(cell[0]===null&&C.solution[i][0]===0))){
@@ -234,7 +254,10 @@ function checkWin(action=null){
   cancelHint();terrainSelection=null;render();save();say(`완성! ${N*N*CHANNEL_COUNT}개의 높이가 모두 맞아요.`);
   if(completed)return;completed=true;
   drawCompletedPicture();
-  $('win-dialog').showModal();
+  window.stopStackControls?.();
+  completionPress=null;
+  completionInputAfter=performance.now()+300;
+  winDialog.showModal();
   if(!storageOK)window.StackRuntime?.reportStorageFailure?.();
 }
 function recordEdit(action){history.push(action);redoHistory.length=0;}

@@ -11,7 +11,7 @@
   <link rel="preload" as="script" href="clue-feedback.js">
   <link rel="preload" as="script" href="hint-wallet.js">
   <link rel="preload" as="script" href="progress-preview.js">
-  <link rel="preload" as="script" href="app.js?v=demo-wrap-1">
+  <link rel="preload" as="script" href="app.js?v=completion-input-1">
   <link rel="preload" as="script" href="board-layout.js?v=column-gap-2">
   <link rel="preload" as="script" href="fruit-game-ui.js?v=demo-wrap-1">
   <link rel="preload" as="script" href="hint-panel.js">
@@ -60,7 +60,7 @@
 </main>
 <dialog id="help-dialog"></dialog>
 <dialog id="reset-dialog"><span class="eyebrow">START AGAIN</span><h2>처음부터 다시 풀까요?</h2><p>입력한 높이를 모두 지우고 빈 보드에서 시작해요.</p><div class="dialog-actions"><button data-close="reset-dialog">계속 풀기</button><button class="primary-button" id="confirm-reset">다시 시작</button></div></dialog>
-<dialog id="win-dialog"><span class="eyebrow">PICTURE COMPLETE</span><h2>숨은 그림을 찾았어요!</h2><canvas id="win-art" width="300" height="300"></canvas><p id="win-description"></p><div class="completion-actions"><a id="next-puzzle" class="primary-button">다음문제</a><a id="win-puzzle-list" href="collection.html">목록으로</a></div></dialog>
+<dialog id="win-dialog"><span class="eyebrow">PICTURE COMPLETE</span><h2 tabindex="-1" autofocus>숨은 그림을 찾았어요!</h2><canvas id="win-art" width="300" height="300"></canvas><p id="win-description"></p><div class="completion-actions"><a id="next-puzzle" class="primary-button">다음문제</a><a id="win-puzzle-list" href="collection.html">목록으로</a></div></dialog>
 <script src="capacitor-core.js"></script>
 <script src="native-runtime.js"></script>
 <script src="weekly-puzzles.js"></script>
@@ -70,6 +70,6 @@
 <script src="puzzle-core-stack-sums.js" defer></script>
 <script src="puzzle-core-monochrome.js" defer></script>
 <script src="puzzle-palette.js" defer></script>
-<script src="game-loader.js?v=demo-wrap-1" defer></script>
+<script src="game-loader.js?v=completion-input-1" defer></script>
 </body>
 </html>
