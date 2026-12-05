@@ -6,10 +6,8 @@
     whiteSpace:'nowrap',fontFamily:'"Saira Extra Condensed", system-ui, sans-serif',fontWeight:'600',fontVariantNumeric:'tabular-nums'});
   document.body.append(measure);
   const metrics=document.createElement('canvas').getContext('2d');
-  const {rows,columns}=globalThis.StackSizeLayoutProfile;
-  const columnSlots=Math.max(1,...columns.map(groups=>groups.length));
-  const puzzleColumnSlots=Math.max(1,...C.clues.flat().filter(clue=>clue.axis==='col').map(clue=>clue.groups.length));
-  const rowClueGap=2.5,columnClueGap=2,paddingX=2,paddingY=2;
+  const maxSide=25,maxClues=12;
+  const rowClueGap=2.5,columnClueGap=3,paddingX=2,paddingY=2;
   const measurements=new Map(),tokenMetrics=new Map();
   function measureToken(number,font){
     const key=`${font}:${number}`;
@@ -20,8 +18,25 @@
     }
     return tokenMetrics.get(key);
   }
-  function packedRowWidth(groups,font){
-    return groups.reduce((sum,n)=>sum+measureToken(n,font),0)+Math.max(0,groups.length-1)*rowClueGap;
+  function widestRow(widths){
+    const memo=new Map();
+    function remainingWidth(cells,slots,previous){
+      if(!cells||!slots)return 0;
+      const key=(cells*(maxClues+1)+slots)*4+previous;
+      if(memo.has(key))return memo.get(key);
+      let widest=0;
+      for(let height=1;height<=3;height++){
+        // Equal consecutive runs require one empty cell between them.
+        const available=cells-Number(height===previous);
+        for(let length=1;length<=available;length++){
+          const rest=remainingWidth(available-length,slots-1,height);
+          widest=Math.max(widest,widths[height*length]+(rest?rowClueGap+rest:0));
+        }
+      }
+      memo.set(key,widest);
+      return widest;
+    }
+    return remainingWidth(maxSide,maxClues,0);
   }
   window.getStackCluePositions=(groups,axis,layout)=>{
     if(axis==='col'){
@@ -39,29 +54,36 @@
   };
   function measureGutters(font){
     if(measurements.has(font))return measurements.get(font);
-    const rowExtent=Math.max(0,...rows.map(groups=>packedRowWidth(groups,font)));
-    const columnWidth=Math.max(font,...columns.flatMap(groups=>groups.map(n=>measureToken(n,font)+2)));
+    const widths=Array(3*maxSide+1).fill(0);
+    for(let height=1;height<=3;height++){
+      for(let length=1;length<=maxSide;length++){
+        const value=height*length;
+        widths[value]=measureToken(value,font);
+      }
+    }
+    const rowExtent=widestRow(widths);
+    const columnWidth=Math.max(font,Math.max(...widths)+2);
     metrics.font=`600 ${font}px "Saira Extra Condensed", system-ui`;
     const digits='0123456789'.split('').map(n=>metrics.measureText(n));
     const inkHeight=Math.max(...digits.map(digit=>digit.actualBoundingBoxAscent))+Math.max(...digits.map(digit=>digit.actualBoundingBoxDescent));
     const lineHeight=(inkHeight||font)+columnClueGap;
     const heightFor=count=>Math.ceil(font+(count-1)*lineHeight+2*paddingY);
     const left=Math.ceil(rowExtent+2*paddingX);
-    const value={left,top:heightFor(puzzleColumnSlots),sharedTop:heightFor(columnSlots),columnWidth,lineHeight,end:font+4};
+    const value={left,top:heightFor(maxClues),columnWidth,lineHeight,end:font+4};
     measurements.set(font,value);
     return value;
   }
   window.getStackBoardLayout=(maxWidth,maxHeight=Infinity)=>{
     const targetFont=Math.min(maxWidth,maxHeight)/35;
     // At a minimum, the gutters and every cell need to fit a full line of text.
-    const widthLimit=(maxWidth-2*paddingX-4)/(N+1);
-    const heightLimit=(maxHeight-2*paddingY-4)/(N+2);
+    const widthLimit=(maxWidth-2*paddingX-4)/(maxSide+1);
+    const heightLimit=(maxHeight-2*paddingY-4)/(maxSide+2);
     const startFont=Math.max(1,Math.min(targetFont,widthLimit,heightLimit));
     for(let font=startFont;;font=Math.max(1,font-.25)){
-      const {left,top,sharedTop,columnWidth,lineHeight,end}=measureGutters(font);
-      // Fit against the tallest clue set for this size, then draw only this puzzle's rows of clues.
-      const cell=Math.max(.1,Math.min((maxWidth-left-end)/N,(maxHeight-sharedTop-end)/N));
-      if(cell<columnWidth&&font>1)continue;
+      const {left,top,columnWidth,lineHeight,end}=measureGutters(font);
+      const boardSide=Math.min(maxWidth-left-end,maxHeight-top-end);
+      if(boardSide/maxSide<columnWidth&&font>1)continue;
+      const cell=Math.max(.1,boardSide/N);
       const coordinatePadding=Math.min(6,left/6,top/6);
       const coordinateSize=Math.max(1,Math.min(12,12*(left-2*coordinatePadding)/measureToken(`${N},${N}`,12),(top-2*coordinatePadding)/1.2));
       return {width:left+N*cell+end,height:top+N*cell+end,left,top,paddingX,paddingY,coordinatePadding,coordinateSize,previewSize:Math.max(0,Math.min(left,top)-4),end,cell,font,gap:rowClueGap,padding:0,lineHeight,columnGap:columnClueGap};
