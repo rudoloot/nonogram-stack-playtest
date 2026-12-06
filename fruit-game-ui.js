@@ -50,11 +50,11 @@
   $('terrain-panel')?.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)setInputMode('touch');});
   window.stopStackControls=window.installStackDpad({
     dpad:$('dpad'),buttons:[...$('height-picker').querySelectorAll('[data-value],#erase,#undo')],
-    move:direction=>{
+    move:(direction,held)=>{
       setInputMode('dpad');
       finishStroke();terrainSelection=null;
       const i=selected??0;
-      selected=wrappedCell(i,direction);
+      selected=wrappedCell(i,direction,Boolean(held&&held.id!=='undo')||heldKeys.size>0);
       if(selected===i)return false;
       cancelHint();render();window.revealBoardCell(selected);
       return true;
