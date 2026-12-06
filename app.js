@@ -266,6 +266,15 @@ function fillCompletedLines(lines,changes){
   for(const index of lines){
     const clue=C.clues[0][index],values=clue.cells.map(i=>boardState[i][0]);
     if(!values.includes(null)||!ClueFeedback.evaluate(values,clue.groups,clue.maximum??clue.total).complete)continue;
+    // Each perpendicular line intersects this candidate line exactly once.
+    // Preview the whole fill before committing any crosses to board or history.
+    const conflict=clue.cells.some(i=>{
+      const cross=C.clues[0][index<N?N+i%N:Math.floor(i/N)];
+      const preview=cross.cells.map(j=>j===i?(boardState[j][0]??0):boardState[j][0]);
+      const feedback=ClueFeedback.evaluate(preview,cross.groups,cross.maximum??cross.total);
+      return feedback.maximum==='conflict'||feedback.tokens.includes('conflict');
+    });
+    if(conflict)continue;
     for(const i of clue.cells){
       if(boardState[i][0]!==null)continue;
       changes?.push({index:i,before:null,after:0});
