@@ -62,7 +62,7 @@
       }
     }
     const rowExtent=widestRow(widths);
-    const columnWidth=Math.max(font,Math.max(...widths)+2);
+    const columnWidth=Math.max(font,Math.max(...widths)+rowClueGap);
     metrics.font=`600 ${font}px "Saira Extra Condensed", system-ui`;
     const digits='0123456789'.split('').map(n=>metrics.measureText(n));
     const inkHeight=Math.max(...digits.map(digit=>digit.actualBoundingBoxAscent))+Math.max(...digits.map(digit=>digit.actualBoundingBoxDescent));
