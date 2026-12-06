@@ -12,7 +12,7 @@
     if(width<=0||height<=0)return;
     const layout=window.getStackBoardLayout(width,height);
     window.stackBoardLayout=layout;
-    for(const [name,value] of Object.entries({'clue-gap':layout.gap,'clue-column-gap':layout.columnGap,'number-size':layout.font,'cell-size':layout.cell,gutter:layout.left,top:layout.top,end:layout.end,bottom:layout.end})){
+    for(const [name,value] of Object.entries({'clue-step':layout.lineHeight,'clue-gap':layout.gap,'clue-column-gap':layout.columnGap,'number-size':layout.font,'cell-size':layout.cell,gutter:layout.left,top:layout.top,end:layout.end,bottom:layout.end})){
       board.style.setProperty('--'+name,value+'px');
     }
     board.style.setProperty('--n',N);
